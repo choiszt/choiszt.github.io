@@ -120,6 +120,7 @@ const BADGE_ICONS: Record<string, string> = {
   Dataset: 'database',
   Model: 'cube',
   Blog: 'pen',
+  'ICLR Blogpost': 'pen',
   Video: 'play',
   Thesis: 'book',
   HF: 'hf',
