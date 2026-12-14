@@ -495,7 +495,8 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.pub:last-child {
+.pub:last-child,
+.pub-list[data-view="selected"] .pub:nth-last-child(1 of [data-selected]) {
   border-bottom: 0;
 }
 
@@ -511,6 +512,12 @@ button {
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
+}
+
+.pub-thumb img.full-figure {
+  object-fit: contain;
+  background: #fff;
+  padding: 5px;
 }
 
 .pub-title {
