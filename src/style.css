@@ -619,8 +619,7 @@ button {
   text-decoration: none;
 }
 
-/* Icons are added by main.ts from the badge label */
-.pub-links a:has(svg, .badge-emoji) {
+.pub-links a:has(svg, img, .badge-emoji) {
   gap: 5px;
   padding-left: 8px;
 }

@@ -136,6 +136,7 @@ function badgeIcon(name: string): string {
 }
 
 document.querySelectorAll<HTMLAnchorElement>('.pub-links a').forEach((a) => {
+  if (a.querySelector('img')) return
   const name = BADGE_ICONS[a.textContent!.trim()]
   if (name) a.insertAdjacentHTML('afterbegin', badgeIcon(name))
 })
