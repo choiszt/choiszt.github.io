@@ -46,11 +46,19 @@ function onScroll() {
     if (section.getBoundingClientRect().top <= line) active = section.id
   })
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-  if (atBottom && sections.length) active = sections[sections.length - 1]!.id
+  if (atBottom && sections.length) {
+    // With the other roles collapsed, Experience and Talks can share the same scroll position.
+    const target = document.getElementById(location.hash.slice(1))
+    active = target && target.getBoundingClientRect().top >= (header?.offsetHeight ?? 0)
+      ? target.id
+      : sections[sections.length - 1]!.id
+  }
   navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${active}`))
 }
 
 window.addEventListener('scroll', onScroll, { passive: true })
+window.addEventListener('hashchange', onScroll)
+document.querySelector('.experience-more')?.addEventListener('toggle', onScroll)
 onScroll()
 
 // ── Last Updated ──

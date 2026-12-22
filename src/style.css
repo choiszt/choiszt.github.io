@@ -723,8 +723,40 @@ button {
   padding: 15px 0;
 }
 
-.experience-item + .experience-item {
+.experience-list .experience-item {
   border-top: 1px solid var(--border);
+}
+
+.experience-more summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 44px;
+  margin-left: 68px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.experience-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience-more:not([open]) summary span:last-of-type,
+.experience-more[open] summary span:first-of-type {
+  display: none;
+}
+
+.experience-more[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.experience-more summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .experience-logo {
@@ -773,10 +805,36 @@ button {
   color: var(--text-2);
 }
 
+.experience-item .experience-focus {
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .experience-dates {
   font-size: 14px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+
+/* Frame just the glasses and the Meta symbol from the two wordmarks. */
+.talk-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 0 12px 0 9px;
+  color: #676b73;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.talk-logos img {
+  object-fit: cover;
+  object-position: left center;
+}
+
+.talk-logos img:first-child {
+  object-position: center 67.5%;
 }
 
 /* ── Footer ── */
@@ -881,6 +939,22 @@ button {
 
   .experience-logo {
     grid-row: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  #talks .experience-item {
+    grid-template-columns: 1fr auto;
+    row-gap: 12px;
+  }
+
+  #talks .talk-logos,
+  #talks .experience-dates {
+    grid-row: 1;
+  }
+
+  #talks .experience-item > div {
+    grid-column: 1 / -1;
   }
 }
 
