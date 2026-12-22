@@ -713,6 +713,31 @@ button {
   color: var(--muted);
 }
 
+/* ── Experience ── */
+
+.experience-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.experience-item img {
+  flex: none;
+  padding: 6px;
+  background: #000;
+  border-radius: 12px;
+}
+
+.experience-item h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.experience-item p {
+  margin-top: 3px;
+  color: var(--text-2);
+}
+
 /* ── Footer ── */
 
 .site-footer {
