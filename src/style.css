@@ -779,6 +779,10 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+#service {
+  margin-top: 56px;
+}
+
 /* ── Footer ── */
 
 .site-footer {
