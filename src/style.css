@@ -397,10 +397,38 @@ button {
 }
 
 .news-item {
+  --row-padding: 7px;
+  --dot-left: -14px;
+  --dot-center: calc(var(--row-padding) + 12px);
+  position: relative;
   display: grid;
   grid-template-columns: 88px 1fr;
   gap: 16px;
-  padding: 7px 0;
+  padding: var(--row-padding) 0;
+}
+
+.news-item::before {
+  content: '';
+  position: absolute;
+  left: var(--dot-left);
+  top: calc(var(--dot-center) - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-mark);
+  opacity: 0.55;
+}
+
+/* Connect consecutive dots within one month, even when a headline wraps. */
+.news-item:has(+ .news-item > time[hidden])::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--dot-left) + 2px);
+  top: calc(var(--dot-center) + 3px);
+  width: 2px;
+  height: calc(100% - 6px);
+  background: var(--accent-mark);
+  opacity: 0.45;
 }
 
 .news-item time {
@@ -412,6 +440,7 @@ button {
 }
 
 .news-item p {
+  grid-column: -2 / -1;
   font-size: 15px;
   color: var(--text-2);
 }
@@ -421,19 +450,11 @@ button {
 }
 
 .news-item.is-key time {
-  position: relative;
   color: var(--text-2);
 }
 
-.news-item.is-key time::before {
-  content: '';
-  position: absolute;
-  left: -14px;
-  top: 0.62em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-mark);
+.news-item.is-key::before {
+  opacity: 1;
 }
 
 .news-item strong {
@@ -900,13 +921,11 @@ button {
   }
 
   .news-item {
+    --row-padding: 8px;
+    --dot-left: 0px;
     grid-template-columns: 1fr;
     gap: 0;
-    padding: 8px 0 8px 14px;
-  }
-
-  .news-item.is-key time::before {
-    left: -14px;
+    padding-left: 14px;
   }
 
   .pub,

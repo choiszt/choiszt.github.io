@@ -91,6 +91,14 @@ if (citationEl) {
 
 const newsPanel = document.querySelector<HTMLElement>('.news-panel')
 if (newsPanel) {
+  // Group by the displayed month and year, keeping each item's exact date in the markup.
+  let previousMonth = ''
+  newsPanel.querySelectorAll('time').forEach((date) => {
+    const month = date.textContent.trim()
+    date.hidden = month === previousMonth
+    previousMonth = month
+  })
+
   const updateFade = () => {
     const atEnd = newsPanel.scrollTop + newsPanel.clientHeight >= newsPanel.scrollHeight - 4
     newsPanel.classList.toggle('at-end', atEnd)
