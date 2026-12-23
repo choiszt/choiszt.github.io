@@ -93,9 +93,11 @@ const newsPanel = document.querySelector<HTMLElement>('.news-panel')
 if (newsPanel) {
   // Group by the displayed month and year, keeping each item's exact date in the markup.
   let previousMonth = ''
-  newsPanel.querySelectorAll('time').forEach((date) => {
+  newsPanel.querySelectorAll('time').forEach((date, index) => {
     const month = date.textContent.trim()
     date.hidden = month === previousMonth
+    // The highlight moves through five line segments per cycle.
+    date.parentElement?.style.setProperty('--news-phase', String(index % 5))
     previousMonth = month
   })
 

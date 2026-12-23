@@ -377,7 +377,7 @@ button {
   transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 10px 20px 10px 34px;
+  padding: 18px 22px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -396,43 +396,25 @@ button {
   mask-image: none;
 }
 
-.news-item {
-  --row-padding: 7px;
-  --dot-left: -14px;
-  --dot-center: calc(var(--row-padding) + 12px);
-  position: relative;
+.news-list {
+  --entry-gap: 12px;
   display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 16px;
-  padding: var(--row-padding) 0;
+  row-gap: var(--entry-gap);
 }
 
-.news-item::before {
-  content: '';
-  position: absolute;
-  left: var(--dot-left);
-  top: calc(var(--dot-center) - 3px);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-mark);
-  opacity: 0.55;
+.news-item {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  column-gap: 34px;
 }
 
-/* Connect consecutive dots within one month, even when a headline wraps. */
-.news-item:has(+ .news-item > time[hidden])::after {
-  content: '';
-  position: absolute;
-  left: calc(var(--dot-left) + 2px);
-  top: calc(var(--dot-center) + 3px);
-  width: 2px;
-  height: calc(100% - 6px);
-  background: var(--accent-mark);
-  opacity: 0.45;
+.news-item + .news-item:has(> time:not([hidden])) {
+  margin-top: 10px;
 }
 
 .news-item time {
   font-size: 13.5px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   white-space: nowrap;
@@ -440,6 +422,7 @@ button {
 }
 
 .news-item p {
+  position: relative;
   grid-column: -2 / -1;
   font-size: 15px;
   color: var(--text-2);
@@ -449,12 +432,50 @@ button {
   color: var(--text);
 }
 
-.news-item.is-key time {
-  color: var(--text-2);
+/* Anchor the timeline to the first line of each entry, including on mobile. */
+.news-item p::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-mark);
 }
 
-.news-item.is-key::before {
-  opacity: 1;
+.news-item time[hidden] + p::before {
+  border: 1px solid var(--surface);
+  background: color-mix(in srgb, var(--accent-mark) 40%, var(--border-strong));
+}
+
+/* Stop the line just short of each dot, and break between months. */
+.news-item:has(+ .news-item > time[hidden]) p::after {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 18px;
+  width: 1px;
+  height: calc(100% + var(--entry-gap) - 11px);
+  background-color: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .news-item:has(+ .news-item > time[hidden]) p::after {
+    background-image: linear-gradient(
+      transparent 20%,
+      color-mix(in srgb, var(--accent-mark) 24%, transparent),
+      transparent 80%
+    );
+    background-size: 100% 500%;
+    animation: news-light 20s linear infinite;
+    animation-delay: calc(var(--news-phase, 0) * 4s - 20s);
+  }
+}
+
+@keyframes news-light {
+  from { background-position-y: 100%; }
+  to { background-position-y: -25%; }
 }
 
 .news-item strong {
@@ -921,11 +942,14 @@ button {
   }
 
   .news-item {
-    --row-padding: 8px;
-    --dot-left: 0px;
     grid-template-columns: 1fr;
-    gap: 0;
-    padding-left: 14px;
+    row-gap: 4px;
+    padding-left: 20px;
+  }
+
+  .news-item time {
+    padding: 0;
+    font-size: 13px;
   }
 
   .pub,
@@ -945,7 +969,7 @@ button {
 
   .news-panel {
     max-height: 340px;
-    padding: 6px 16px 6px 20px;
+    padding: 14px 16px;
   }
 
   .news-panel.is-expanded {
@@ -980,5 +1004,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .news-panel {
+    transition: none;
   }
 }
